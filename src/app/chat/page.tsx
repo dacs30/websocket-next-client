@@ -67,7 +67,7 @@ export default function ChatPage() {
   };
 
   useEffect(() => {
-    const listener = (data: any) => {
+    const listener = (data: string) => {
       // this is where you can handle the incoming messages
       const message = JSON.parse(data);
       switch (message.type) {

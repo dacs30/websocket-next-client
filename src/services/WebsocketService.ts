@@ -1,9 +1,11 @@
 // src/services/WebSocketService.ts
+export type MessageListener = (data: string) => void;
+
 class WebSocketService {
     url: string;
     jwtToken: string;
     socket: WebSocket | null;
-    listeners: Function[];
+    listeners: MessageListener[];
 
     constructor(url: string, jwtToken: string) {
       this.url = url;
@@ -41,11 +43,11 @@ class WebSocketService {
       }
     }
   
-    addListener(listener: Function) {
+    addListener(listener: MessageListener) {
       this.listeners.push(listener);
     }
   
-    removeListener(listener: Function) {
+    removeListener(listener: MessageListener) {
       this.listeners = this.listeners.filter((l) => l !== listener);
     }
   }

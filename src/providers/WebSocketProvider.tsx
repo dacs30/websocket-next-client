@@ -1,5 +1,5 @@
 'use client';
-import WebSocketService from '@/services/WebsocketService';
+import WebSocketService, { type MessageListener } from '@/services/WebsocketService';
 import React, { createContext, useContext, useState, useCallback } from 'react';
 
 const WebSocketContext = createContext<{
@@ -7,8 +7,8 @@ const WebSocketContext = createContext<{
   startConnection: (jwtToken: string) => void;
   endConnection: () => void;
   sendMessage: (message: string) => void;
-  addListener: (listener: Function) => void;
-  removeListener: (listener: Function) => void;
+  addListener: (listener: MessageListener) => void;
+  removeListener: (listener: MessageListener) => void;
 } | null>(null);
 
 import { ReactNode } from 'react';
@@ -39,14 +39,14 @@ export const WebSocketProvider = ({ children }: WebSocketProviderProps) => {
     }
   }, [wsService]);
 
-  const addListener = useCallback((listener: Function) => {
+  const addListener = useCallback((listener: MessageListener) => {
     if (wsService) {
       console.log('Adding listener');
       wsService.addListener(listener);
     }
   }, [wsService]);
 
-  const removeListener = useCallback((listener: Function) => {
+  const removeListener = useCallback((listener: MessageListener) => {
     if (wsService) {
       wsService.removeListener(listener);
     }
